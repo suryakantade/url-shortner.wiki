@@ -1,5 +1,7 @@
-Description: This is an url-shortener application which can shorten a long
-Url and returns a short url which can be sent through sms or mail or apns or gcms . When you click on the tiny url request comes to application handler and redirected to original expended uri. I have 3 different implementations(Short URL, Get list of shortened url for any client, delete url) with POSTGRESQL and REDIS and MONGO to test its performance.
+Description: This is an url-shortener application which can short a long
+Url and returns a short url which can be sent through sms or mail or apns or gcms . 
+When you click on the tiny url request comes to application handler and redirected to original expended uri. 
+I have 3 different implementations(Short URL, Get list of shortened url for any client, delete url) with POSTGRESQL and REDIS and MONGO to test its performance.
 
 Application Running on : Heroku
 DATABASE : POSTGRESQL(Heroku Postgresql, 10 connections 10mb data)
