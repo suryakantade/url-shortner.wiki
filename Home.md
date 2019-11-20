@@ -1,4 +1,4 @@
-Description: This is an url-shortener application which can short a long
+``Description: This is an url-shortener application which can short a long
 Url and returns a short url which can be sent through sms or mail or apns or gcms . 
 When you click on the tiny url request comes to application handler and redirected to original expended uri. 
 I have 3 different implementations(Short URL, Get list of shortened url for any client, delete url) with POSTGRESQL and REDIS and MONGO to test its performance.
@@ -14,6 +14,7 @@ Code Repo: https://github.com/suryakantade/url-shortner
 
 Postman Request Collection: https://www.getpostman.com/collections/20939a91831ad66a600b
 # API Spec 
+`
 API Detl: Short URL
 Method type: POST
 URI: urx.herokuapp.com/v1.0/client/shorten/{serviceType}
@@ -39,7 +40,8 @@ Response Body:
        "desc": "SUCCESS"
    }
 }
-
+`
+`
 API Detl: Handle short uri request
 Method Type: GET
 URI: urx.herokuapp.com/{token}
@@ -69,6 +71,7 @@ Response:
        "desc": "SUCCESS"
    }
 }
+`
 
 API Detl: Delete pre-configured uri
 Method type: DELETE
