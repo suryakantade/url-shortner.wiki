@@ -1,12 +1,13 @@
-``Description: This is an url-shortener application which can short a long
+Description: This is an url-shortener application which can short a long
 Url and returns a short url which can be sent through sms or mail or apns or gcms . 
 When you click on the tiny url request comes to application handler and redirected to original expended uri. 
 I have 3 different implementations(Short URL, Get list of shortened url for any client, delete url) with POSTGRESQL and REDIS and MONGO to test its performance.
 
-Application Running on : Heroku
-DATABASE : POSTGRESQL(Heroku Postgresql, 10 connections 10mb data)
-	            REDIS(Redis lab, 20 connections 30mb data)
-	            MONGO(MONGO cloud, 500mb )
+* Application Running on : Heroku
+* DATABASE : >  
+1.          POSTGRESQL(Heroku Postgresql, 10 connections 10mb data)
+1.          REDIS(Redis lab, 20 connections 30mb data)
+1.          MONGO(MONGO cloud, 500mb )
 ** ALL ARE RUNNING ON FREE/NON-PREMIUM SERVICES so performance is pretty bad, even my local setup with cloud db(postgresql, redis and mongo) is around 2.5 time faster
 Factory Implementation type: REDIS, POSTGRESQL, MONGO
 
@@ -14,19 +15,18 @@ Code Repo: https://github.com/suryakantade/url-shortner
 
 Postman Request Collection: https://www.getpostman.com/collections/20939a91831ad66a600b
 # API Spec 
-`
-API Detl: Short URL
-Method type: POST
-URI: urx.herokuapp.com/v1.0/client/shorten/{serviceType}
-serviceType: MONGO, REDIS, POSTGRESQL
-Request Header: clientId(Integer), authenticationKey(String), refreshKey(String)
-Request Body: 
+
+* API Detl: Short URL
+1. Method type: POST
+1. URI: urx.herokuapp.com/v1.0/client/shorten/{serviceType}
+1. serviceType: MONGO, REDIS, POSTGRESQL
+1. Request Header: clientId(Integer), authenticationKey(String), refreshKey(String)
+1.  Request Body: 
 {
     "redirectedUrl": "https://github.com/suryakantade/url-shortner/wiki",
     "expieryTime": 1573768584
 }
-
-Response Body:
+1. Response Body:
 {
    "responseObject": {
        "id": "5dd19f4a44423f000493b168",
@@ -40,19 +40,19 @@ Response Body:
        "desc": "SUCCESS"
    }
 }
-`
-`
-API Detl: Handle short uri request
-Method Type: GET
-URI: urx.herokuapp.com/{token}
-Token: From short api response token can be fetched
-Response: User is redirected to redirected URL
-API Detl: List all configured short url for a client and a service type
-Method Type: GET
-URI: urx.herokuapp.com/v1.0/client/{clientId}/list/{serviceType}
-serviceType: MONGO, REDIS, POSTGRESQL
 
-Response:
+
+* API Detl: Handle short uri request
+1. Method Type: GET
+1. URI: urx.herokuapp.com/{token}
+1. Token: From short api response token can be fetched
+1. Response: User is redirected to redirected URL
+
+* API Detl: List all configured short url for a client and a service type
+1. Method Type: GET
+1. URI: urx.herokuapp.com/v1.0/client/{clientId}/list/{serviceType}
+1. serviceType: MONGO, REDIS, POSTGRESQL
+1. Response:
 {
    "responseObject": [
        {
@@ -71,12 +71,12 @@ Response:
        "desc": "SUCCESS"
    }
 }
-`
 
-API Detl: Delete pre-configured uri
-Method type: DELETE
-URI: urx.herokuapp.com/v1.0/client/{clientId}/{token}{serviceType}
-Response :
+
+* API Detl: Delete pre-configured uri
+1. Method type: DELETE
+1. URI: urx.herokuapp.com/v1.0/client/{clientId}/{token}{serviceType}
+1. Response :
 {
    "responseObject": true,
    "status": {
@@ -84,10 +84,11 @@ Response :
        "desc": "SUCCESS"
    }
 }
-API detl: Returns transaction log
-Method Type: GET
-URI: urx.herokuapp.com/v1.0/client/{clientId}/transactions?page=0&size=10&sort=createdOn,desc
-Response :
+
+* API detl: Returns transaction log
+1. Method Type: GET
+1. URI: urx.herokuapp.com/v1.0/client/{clientId}/transactions?page=0&size=10&sort=createdOn,desc
+1. Response :
 {
    "responseObject": {
        "content": [
@@ -136,6 +137,6 @@ Response :
    }
 }
 
-API Detl: Reading application log
-Method Type: GET
-URI: https://urx.herokuapp.com/actuator/logfile
+* API Detl: Reading application log
+1. Method Type: GET
+1. URI: https://urx.herokuapp.com/actuator/logfile
